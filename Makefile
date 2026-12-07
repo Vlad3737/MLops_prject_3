@@ -12,7 +12,7 @@ LOCAL_MODEL ?= qwen2.5:7b-instruct
 CODE_VERSION := $(shell git rev-parse --short HEAD 2>/dev/null || echo dev)
 export CODE_VERSION
 
-.PHONY: demo demo-update env up health seed test eval load down clean deploy rollback release-check release-check-llm traces validate logs
+.PHONY: demo demo-update env up health seed test eval load down clean deploy rollback release-check release-check-llm traces validate logs persistence-before persistence-after ops-mix
 
 env:            ## создать .env со случайными токенами (если его нет)
 	$(PY) tools/make_env.py
@@ -20,6 +20,9 @@ env:            ## создать .env со случайными токенам�
 up: env         ## собрать и запустить окружение; данные в volume сохраняются (LOCAL_LLM=0 — без локальной модели)
 	$(COMPOSE) $(LLM_PROFILE) up -d --build --wait
 	$(if $(filter 1,$(LOCAL_LLM)),$(COMPOSE) exec -T ollama ollama pull $(LOCAL_MODEL),)
+	# прогрев: холодная загрузка модели в GPU (~65-115 с) дольше read_timeout агента (30 с); без прогрева
+	# первый запрос после make up завершается limit_reached/deadline (results/repro/clean-clone-check.txt)
+	$(if $(filter 1,$(LOCAL_LLM)),$(COMPOSE) exec -T ollama ollama run $(LOCAL_MODEL) "ok" >/dev/null 2>&1 && echo "LLM loaded into memory",)
 
 health:         ## приложение + обязательные зависимости, отдельно LLM
 	$(PY) eval/health.py
@@ -60,6 +63,15 @@ demo-update:    ## эксперимент с обновлением докуме
 
 validate:
 	$(PY) tools/validate_data.py
+
+persistence-before:  ## записать диалог, факт памяти и обращение; затем make down && make up && make seed
+	$(PY) eval/persistence_check.py before
+
+persistence-after:   ## проверить, что всё записанное пережило перезапуск и повторный seed
+	$(PY) eval/persistence_check.py after
+
+ops-mix:        ## доли ошибок/отмен/повторов/лимитов на управляемой смеси сбоев с настоящей моделью
+	$(PY) eval/ops_mix.py --config $(CONFIG)
 
 logs:
 	$(COMPOSE) logs -f app

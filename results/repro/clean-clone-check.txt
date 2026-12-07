@@ -1,0 +1,208 @@
+# Проверка запуска из чистого клона, 2026-12-07T15:38Z
+# git clone <repo> -> commit 88f5fee; отдельный compose-проект COMPOSE_PROJECT_NAME=nimbus-hw3-clean (свежие volume).
+# Volume с моделью Ollama скопирован из основного проекта, чтобы не скачивать 4,7 ГБ повторно; .env создан make env (tools/make_env.py).
+# Выполнены строки целей Makefile (GNU make на этой машине не установлен): up, ollama pull, health, seed, seed, health, test
+
+export COMPOSE_PROJECT_NAME=nimbus-hw3-clean
+COMPOSE_PROJECT_NAME=nimbus-hw3-clean
+++ git rev-parse --short HEAD
+export CODE_VERSION=88f5fee
+CODE_VERSION=88f5fee
+python tools/make_env.py
+created <clone>/.env; put LLM_API_KEY there
+docker compose --profile local-llm up -d --build --wait
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.30kB 0.1s done
+#1 DONE 0.1s
+#2 [domain-api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 247B 0.1s done
+#2 DONE 0.1s
+#3 [app internal] load build definition from Dockerfile
+#3 transferring dockerfile: 916B 0.0s done
+#3 DONE 0.2s
+#4 [app internal] load metadata for docker.io/library/python:3.12.8-slim
+#4 DONE 2.1s
+#5 [domain-api internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.1s
+#6 [app internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.3s
+#7 [domain-api internal] load build context
+#7 transferring context: 15.05kB 0.1s done
+#7 DONE 0.2s
+#8 [domain-api 1/5] FROM docker.io/library/python:3.12.8-slim@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#8 resolve docker.io/library/python:3.12.8-slim@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0 0.2s done
+#8 DONE 0.2s
+#9 [domain-api 2/5] WORKDIR /srv
+#9 CACHED
+#10 [domain-api 3/5] COPY requirements.lock .
+#10 CACHED
+#11 [domain-api 4/5] RUN pip install --no-cache-dir -r requirements.lock
+#11 CACHED
+#12 [domain-api 5/5] COPY main.py .
+#12 CACHED
+#13 [app internal] load build context
+#13 transferring context: 272.49kB 0.2s done
+#13 DONE 0.5s
+#14 [app  4/11] RUN pip install -r /tmp/requirements.lock
+#14 CACHED
+#9 [app 2/5] WORKDIR /srv
+#9 CACHED
+#15 [app  3/11] COPY app/requirements.lock /tmp/requirements.lock
+#15 CACHED
+#16 [app  5/11] RUN python -c "from fastembed import TextEmbedding; TextEmbedding('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2', cache_dir='/models')"
+#16 CACHED
+#17 [app  6/11] COPY app/support_agent /srv/support_agent
+#17 ...
+#18 [domain-api] exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:a74cb75d5e29aa84506b1a7e8530fea26813dfd5d8e74b40954864a0a9c98cd6 0.1s done
+#18 exporting config sha256:9ac9cb33b50686b77f810b406296910702aa89e299bb13d48b7486767a74b784 0.1s done
+#18 exporting attestation manifest sha256:37acaa3d70e4861cbcdaf019b04a62545917f6458a05fd99ba49548020d8e3c2 0.2s done
+#18 exporting manifest list sha256:2ffaa230cc9b1ac0a1910d315c677ff79f2051a52b1410fa165d8173624cb16a 0.1s done
+#18 naming to docker.io/library/nimbus-hw3-clean-domain-api:latest 0.0s done
+#18 unpacking to docker.io/library/nimbus-hw3-clean-domain-api:latest 0.0s done
+#18 DONE 0.8s
+#17 [app  6/11] COPY app/support_agent /srv/support_agent
+#17 DONE 0.4s
+#19 [app  7/11] COPY app/tests /srv/tests
+#19 DONE 0.6s
+#20 [app  8/11] COPY app/pytest.ini /srv/pytest.ini
+#20 DONE 0.4s
+#21 [domain-api] resolving provenance for metadata file
+#21 DONE 0.1s
+#22 [app  9/11] COPY configs /srv/configs
+#22 DONE 0.3s
+#23 [app 10/11] COPY prompts /srv/prompts
+#23 DONE 0.3s
+#24 [app 11/11] COPY data /srv/data
+#24 DONE 0.4s
+#25 [app] exporting to image
+#25 exporting layers 2.0s done
+#25 exporting manifest sha256:0072bd63d2a2df4a35024e9eb3d763815eff0c13087593c1bf430fc39c70c8bc 0.1s done
+#25 exporting config sha256:d0b70ea34310a90023960a852c024e9d9ea0204f01e3e9cdbf74d7b03b976824
+#25 exporting config sha256:d0b70ea34310a90023960a852c024e9d9ea0204f01e3e9cdbf74d7b03b976824 0.1s done
+#25 exporting attestation manifest sha256:1dc2cc691d9d71f07263c3ff84e4bfc167ac14f842b80f6b9a75d2d26f143290
+#25 exporting attestation manifest sha256:1dc2cc691d9d71f07263c3ff84e4bfc167ac14f842b80f6b9a75d2d26f143290 0.2s done
+#25 exporting manifest list sha256:742d3ccd641ecdfbd75e5c2e2be047d3d8afce81e761f89defed9ce9752d5d75
+#25 exporting manifest list sha256:742d3ccd641ecdfbd75e5c2e2be047d3d8afce81e761f89defed9ce9752d5d75 0.1s done
+#25 naming to docker.io/library/nimbus-hw3-clean-app:latest 0.0s done
+#25 unpacking to docker.io/library/nimbus-hw3-clean-app:latest
+#25 unpacking to docker.io/library/nimbus-hw3-clean-app:latest 0.5s done
+#25 DONE 3.2s
+#26 [app] resolving provenance for metadata file
+#26 DONE 0.0s
+ nimbus-hw3-clean-domain-api  Built
+ nimbus-hw3-clean-app  Built
+ Network nimbus-hw3-clean_default  Creating
+ Network nimbus-hw3-clean_default  Created
+ Volume nimbus-hw3-clean_qdrant_data  Creating
+ Volume nimbus-hw3-clean_qdrant_data  Created
+ Volume nimbus-hw3-clean_jaeger_data  Creating
+ Volume nimbus-hw3-clean_jaeger_data  Created
+time="2026-12-07T18:28:20+03:00" level=warning msg="volume \"nimbus-hw3-clean_ollama_models\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+ Volume nimbus-hw3-clean_pgdata  Creating
+ Volume nimbus-hw3-clean_pgdata  Created
+ Container nimbus-hw3-clean-postgres-1  Creating
+ Container nimbus-hw3-clean-jaeger-1  Creating
+ Container nimbus-hw3-clean-qdrant-1  Creating
+ Container nimbus-hw3-clean-ollama-1  Creating
+ Container nimbus-hw3-clean-jaeger-1  Created
+ Container nimbus-hw3-clean-ollama-1  Created
+ Container nimbus-hw3-clean-qdrant-1  Created
+ Container nimbus-hw3-clean-postgres-1  Created
+ Container nimbus-hw3-clean-domain-api-1  Creating
+ Container nimbus-hw3-clean-domain-api-1  Created
+ Container nimbus-hw3-clean-app-1  Creating
+ Container nimbus-hw3-clean-app-1  Created
+ Container nimbus-hw3-clean-jaeger-1  Starting
+ Container nimbus-hw3-clean-postgres-1  Starting
+ Container nimbus-hw3-clean-qdrant-1  Starting
+ Container nimbus-hw3-clean-ollama-1  Starting
+ Container nimbus-hw3-clean-jaeger-1  Started
+ Container nimbus-hw3-clean-qdrant-1  Started
+ Container nimbus-hw3-clean-postgres-1  Started
+ Container nimbus-hw3-clean-postgres-1  Waiting
+ Container nimbus-hw3-clean-ollama-1  Started
+ Container nimbus-hw3-clean-postgres-1  Healthy
+ Container nimbus-hw3-clean-domain-api-1  Starting
+ Container nimbus-hw3-clean-domain-api-1  Started
+ Container nimbus-hw3-clean-domain-api-1  Waiting
+ Container nimbus-hw3-clean-postgres-1  Waiting
+ Container nimbus-hw3-clean-postgres-1  Healthy
+ Container nimbus-hw3-clean-domain-api-1  Healthy
+ Container nimbus-hw3-clean-app-1  Starting
+ Container nimbus-hw3-clean-app-1  Started
+ Container nimbus-hw3-clean-jaeger-1  Waiting
+ Container nimbus-hw3-clean-domain-api-1  Waiting
+ Container nimbus-hw3-clean-app-1  Waiting
+ Container nimbus-hw3-clean-ollama-1  Waiting
+ Container nimbus-hw3-clean-postgres-1  Waiting
+ Container nimbus-hw3-clean-qdrant-1  Waiting
+ Container nimbus-hw3-clean-ollama-1  Healthy
+ Container nimbus-hw3-clean-jaeger-1  Healthy
+ Container nimbus-hw3-clean-domain-api-1  Healthy
+ Container nimbus-hw3-clean-qdrant-1  Healthy
+ Container nimbus-hw3-clean-postgres-1  Healthy
+ Container nimbus-hw3-clean-app-1  Healthy
+docker compose exec -T ollama ollama pull qwen2.5:7b-instruct
+tail -1
+success 
+python eval/health.py
+app: HTTP 503, status=degraded, active_requests=0
+  [ok  ] postgres {'ms': 3}
+  [ok  ] qdrant {'ms': 9}
+  [ok  ] domain_api {'ms': 8}
+  [FAIL] knowledge_index {'documents': 0}
+llm (не входит в обязательные): ok {'ok': True, 'status': 200, 'model': 'qwen2.5:7b-instruct', 'latency_ms': 6}
+manifest: config=baseline@e9badff713, prompt_version=agent-v2, model=qwen2.5:7b-instruct, retrieval_mode=dense, index_version=kb-v1-mmlm12-c500, tools_version=tools-0d3af0c1e6, corpus_version=corpus-8b9de644fc, code_version=88f5fee
+echo '=== SEED 1'
+=== SEED 1
+docker compose exec -T app python -m support_agent.seed
+knowledge: {"documents": 27, "indexed": 27, "unchanged": 0, "chunks_written": 27, "points_total": 27, "corpus_version": "corpus-8b9de644fc"}
+domain: {"namespace": "default", "counts": {"identities": 4, "accounts": 2, "service_statuses": 6, "tickets": 3}}
+echo '=== SEED 2'
+=== SEED 2
+docker compose exec -T app python -m support_agent.seed
+knowledge: {"documents": 27, "indexed": 0, "unchanged": 27, "chunks_written": 0, "points_total": 27, "corpus_version": "corpus-8b9de644fc"}
+domain: {"namespace": "default", "counts": {"identities": 4, "accounts": 2, "service_statuses": 6, "tickets": 3}}
+python eval/health.py
+app: HTTP 200, status=ok, active_requests=0
+  [ok  ] postgres {'ms': 1}
+  [ok  ] qdrant {'ms': 8}
+  [ok  ] domain_api {'ms': 8}
+  [ok  ] knowledge_index {'documents': 27}
+llm (не входит в обязательные): ok {'ok': True, 'status': 200, 'model': 'qwen2.5:7b-instruct', 'latency_ms': 6}
+manifest: config=baseline@e9badff713, prompt_version=agent-v2, model=qwen2.5:7b-instruct, retrieval_mode=dense, index_version=kb-v1-mmlm12-c500, tools_version=tools-0d3af0c1e6, corpus_version=corpus-8b9de644fc, code_version=88f5fee
+echo '=== TEST'
+=== TEST
+docker compose --profile test run --rm --build tests
+tail -5
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+77 passed, 2 warnings in 68.93s (0:01:08)
+
+# Перезапуск с сохранением данных: persistence_check before -> make down -> make up -> make seed -> persistence_check after
+# Первая попытка before завершилась limit_reached/deadline: холодная загрузка модели (~65-115 с) дольше read_timeout 30 с,
+# два повтора тоже не уложились в срок 90 с. После этого в make up добавлен прогрев модели (REPORT, раздел 1). Модель прогрета, проверка повторена:
+=== before
+written: {"conversation_id": "28e9eb2f-8464-4645-8404-357b814b84ce", "messages": 2, "memory_key": "persist_check_c1085865", "ticket_id": "T1000", "request_id": "93355f7e-38c0-4291-975f-bb0b958c0e1c", "written_at": 1796657799.4893486}
+=== make down
+ Network nimbus-hw3-clean_default  Removed
+=== make up
+ Container nimbus-hw3-clean-app-1  Healthy
+=== make seed
+knowledge: {"documents": 27, "indexed": 0, "unchanged": 27, "chunks_written": 0, "points_total": 27, "corpus_version": "corpus-8b9de644fc"}
+domain: {"namespace": "default", "counts": {"identities": 4, "accounts": 2, "service_statuses": 6, "tickets": 4}}
+=== after
+[PASS] диалог сохранился: 2 сообщений (было 2)
+[PASS] факт памяти сохранился: persist_check_c1085865
+[PASS] факт находится поиском по смыслу (индекс Qdrant пережил перезапуск): 
+[PASS] запрос и его версия конфигурации сохранились: state=completed, config=baseline@e9badff713
+[PASS] новое обращение не удалено повторным seed: T1000; всего 4
+[PASS] повторный seed не создал дубликатов: 4 id, уникальных 4
+exit=0
+
+# make clean = docker compose --profile test --profile local-llm down -v --remove-orphans (проект nimbus-hw3-clean)
+удалены: nimbus-hw3-clean_pgdata, nimbus-hw3-clean_qdrant_data, nimbus-hw3-clean_jaeger_data, nimbus-hw3-clean_ollama_models
+остались нетронутыми volume основного проекта: nimbus-hw3_pgdata, nimbus-hw3_qdrant_data, nimbus-hw3_jaeger_data, nimbus-hw3_ollama_models
