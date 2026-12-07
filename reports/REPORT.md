@@ -592,6 +592,6 @@ Candidate по качеству ([results/demo/gate-candidate-quality.txt](../re
 | Компактный набор перед выпуском и gate | `results/eval/release-baseline-20261206T161333Z`, `results/demo/gate-*.txt`, `results/demo/release-tests.txt` |
 | Нагрузка (сырые измерения + сводка) | `results/load/load-baseline-20261206T162104Z/raw.jsonl`, `summary.json` |
 | Трассы | `results/traces/t1_normal_answer.*`, `t2_several_tools.*`, `t3_recovery_domain_503.*`, `t3b_vector_store_down.*`, `t4_cancel_client_disconnect.*`, `selected.txt` |
-| Демонстрация | `results/demo/demo-run.txt`; сценарий — `make demo` (`eval/demo.py --switch`), обновление документа — `make demo-update` |
+| Демонстрация | сценарий с командами и ожидаемыми эффектами — `reports/DEMO.md`; запись прогона — `results/demo/demo-run.txt`; запуск — `make demo` (`eval/demo.py --switch`), обновление документа — `make demo-update` |
 | Конфигурации и подсказки | `configs/baseline.yaml`, `configs/candidate.yaml`, `configs/pricing.yaml`, `configs/release_criteria.json`, `prompts/agent_v1.md`, `prompts/agent_v2.md`, `prompts/judge_v1.md` |
 | Свои сценарии | `data/cases_custom.jsonl`, `data/cases_release.jsonl` |

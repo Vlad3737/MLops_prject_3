@@ -4,7 +4,7 @@
 через HTTP API, помнит предпочтения пользователя между диалогами и создаёт обращение только после отдельного
 подтверждения. Ответ выдаётся потоком (SSE).
 
-Условие задания — [ASSIGNMENT.md](ASSIGNMENT.md), отчёт — [reports/REPORT.md](reports/REPORT.md).
+Условие задания — [ASSIGNMENT.md](ASSIGNMENT.md), отчёт — [reports/REPORT.md](reports/REPORT.md), сценарий демонстрации — [reports/DEMO.md](reports/DEMO.md).
 
 ## Состав
 
