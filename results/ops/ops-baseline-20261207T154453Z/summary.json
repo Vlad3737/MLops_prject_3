@@ -1,0 +1,110 @@
+{
+  "config": {
+    "config": "baseline@e9badff713",
+    "prompt_version": "agent-v2",
+    "model": "qwen2.5:7b-instruct",
+    "retrieval_mode": "dense",
+    "index_version": "kb-v1-mmlm12-c500",
+    "tools_version": "tools-0d3af0c1e6",
+    "corpus_version": "corpus-8b9de644fc",
+    "code_version": "6b838e5"
+  },
+  "limit_config": {
+    "config": "ops-limits@5bf91fb8c4",
+    "prompt_version": "agent-v2",
+    "model": "qwen2.5:7b-instruct",
+    "retrieval_mode": "dense",
+    "index_version": "kb-v1-mmlm12-c500",
+    "tools_version": "tools-0d3af0c1e6",
+    "corpus_version": "corpus-8b9de644fc",
+    "code_version": "6b838e5"
+  },
+  "namespace": "ops-154453-fe27",
+  "started_at": "20261207T154453Z",
+  "requests": 45,
+  "rates": {
+    "completed": {
+      "num": 20,
+      "den": 45,
+      "value": 0.444
+    },
+    "failed (ошибки)": {
+      "num": 5,
+      "den": 45,
+      "value": 0.111
+    },
+    "cancelled (отмены)": {
+      "num": 10,
+      "den": 45,
+      "value": 0.222
+    },
+    "limit_reached (лимит)": {
+      "num": 10,
+      "den": 45,
+      "value": 0.222
+    },
+    "requests with LLM retry": {
+      "num": 5,
+      "den": 45,
+      "value": 0.111
+    },
+    "requests with domain GET retry": {
+      "num": 10,
+      "den": 45,
+      "value": 0.222
+    }
+  },
+  "by_kind": {
+    "normal": {
+      "requests": 10,
+      "endings": {
+        "completed/-": 10
+      },
+      "llm_retries": 0,
+      "domain_retries": 0,
+      "with_server_ttft": 10,
+      "llm_calls_mean": 2.0
+    },
+    "domain_503": {
+      "requests": 10,
+      "endings": {
+        "completed/-": 10
+      },
+      "llm_retries": 0,
+      "domain_retries": 10,
+      "with_server_ttft": 10,
+      "llm_calls_mean": 2.0
+    },
+    "cancel": {
+      "requests": 10,
+      "endings": {
+        "cancelled/client_disconnected": 10
+      },
+      "llm_retries": 0,
+      "domain_retries": 0,
+      "with_server_ttft": 10,
+      "llm_calls_mean": 1.0
+    },
+    "limit": {
+      "requests": 10,
+      "endings": {
+        "limit_reached/max_llm_calls": 10
+      },
+      "llm_retries": 0,
+      "domain_retries": 0,
+      "with_server_ttft": 0,
+      "llm_calls_mean": 1.0
+    },
+    "llm_down": {
+      "requests": 5,
+      "endings": {
+        "failed/llm_timeout": 5
+      },
+      "llm_retries": 10,
+      "domain_retries": 0,
+      "with_server_ttft": 0,
+      "llm_calls_mean": 3.0
+    }
+  },
+  "metric_rules": "TTFT считается только при наличии непустого delta; у отменённых до текста и у failed TTFT нет. Полная длительность у отмен и ошибок — до фиксации финального состояния сервером. Доли в eval-прогонах (без сбоев) — 0; здесь смесь управляемая, поэтому доли описывают смесь, а не трафик."
+}

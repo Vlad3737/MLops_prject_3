@@ -47,16 +47,20 @@ def write_limits_config(base):
     src = (ROOT / "configs" / f"{base}.yaml").read_text(encoding="utf-8")
     assert "max_llm_calls: 6" in src
     dst = src.replace(f"name: {base}", "name: ops-limits", 1).replace("max_llm_calls: 6", "max_llm_calls: 1", 1)
-    (ROOT / "configs" / "ops-limits.yaml").write_text(
-        f"# Сгенерировано eval/ops_mix.py из {base}.yaml: единственное отличие — max_llm_calls: 1 (для замера завершений по лимиту)\n"
-        + dst, encoding="utf-8", newline="\n")
+    with (ROOT / "configs" / "ops-limits.yaml").open("w", encoding="utf-8", newline="\n") as f:
+        f.write(f"# Сгенерировано eval/ops_mix.py из {base}.yaml: единственное отличие — max_llm_calls: 1 "
+                "(для замера завершений по лимиту)\n" + dst.replace("\r\n", "\n"))
 
 
 def domain_retries(trace_id):
     if not trace_id:
         return None
-    st, body = http("GET", f"{JAEGER}/api/traces/{trace_id}", timeout=10)
-    if st != 200:
+    for _ in range(6):  # spans arrive in Jaeger asynchronously (batch exporter)
+        st, body = http("GET", f"{JAEGER}/api/traces/{trace_id}", timeout=10)
+        if st == 200 and any(s["operationName"] == "persist.result" for t in body.get("data", []) for s in t["spans"]):
+            break
+        time.sleep(1.0)
+    else:
         return None
     return sum(1 for t in body.get("data", []) for s in t["spans"] for lg in s.get("logs", [])
                for f in lg.get("fields", []) if f.get("key") == "event" and f.get("value") == "domain_retry")
@@ -138,9 +142,14 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     recs = []
 
-    def run(*a, **kw):
-        rec = one(*a, **kw)
+    def run(kind, ns, *a, **kw):
+        if kw.get("fault"):  # faults fire once per (namespace, fault, scope): give each such request its own namespace
+            ns = f"{ns}-f{len(recs)}"
+            domain_admin("POST", f"/admin/namespaces/{ns}/reset", {})
+        rec = one(kind, ns, *a, **kw)
         recs.append(rec)
+        with (out / "raw.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print(f"{rec['kind']:10} {rec['state']}/{rec['stop_reason'] or rec['error_code'] or '-'} "
               f"llm={rec['llm_calls']} llm_retry={rec['llm_retries']} domain_retry={rec['domain_retries']} "
               f"ttft={rec['server_ttft_ms']} total={rec['server_total_ms']}", flush=True)
@@ -168,9 +177,6 @@ def main():
         subprocess.run(COMPOSE + ["exec", "-T", "ollama", "ollama", "run", os.environ.get("LOCAL_MODEL", "qwen2.5:7b-instruct"), "ok"],
                        cwd=ROOT, capture_output=True)
 
-    with (out / "raw.jsonl").open("w", encoding="utf-8") as f:
-        for r in recs:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
     total = len(recs)
     states = Counter(r["state"] for r in recs)
     by_kind = {}
