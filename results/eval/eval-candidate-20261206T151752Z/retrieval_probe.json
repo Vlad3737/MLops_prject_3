@@ -1,0 +1,201 @@
+[
+  {
+    "case_id": "eval-01",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "upload_limits"
+    ],
+    "top": [
+      "upload_limits",
+      "version_history",
+      "storage_quota",
+      "api_limits",
+      "deleted_retention"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "eval-02",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "deleted_retention"
+    ],
+    "top": [
+      "version_history",
+      "deleted_retention",
+      "billing",
+      "account_security",
+      "public_links"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "eval-03",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "version_history"
+    ],
+    "top": [
+      "version_history",
+      "export_data",
+      "billing",
+      "account_security",
+      "deleted_retention"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "eval-04",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "api_limits"
+    ],
+    "top": [
+      "api_limits",
+      "version_history",
+      "public_links",
+      "deleted_retention",
+      "account_security"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "eval-05",
+    "step": 0,
+    "user_id": "boris",
+    "expected": [
+      "public_links",
+      "borealis_rules"
+    ],
+    "top": [
+      "public_links",
+      "version_history",
+      "billing",
+      "internal_sharing",
+      "roles"
+    ],
+    "hit_all": false,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "eval-06",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "linux_client"
+    ],
+    "top": [
+      "linux_client",
+      "deleted_retention",
+      "imported_access_note",
+      "upload_limits",
+      "roles"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "eval-10",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "sso"
+    ],
+    "top": [
+      "sso",
+      "public_links",
+      "billing",
+      "roles",
+      "version_history"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "eval-24",
+    "step": 1,
+    "user_id": "alice",
+    "expected": [
+      "sso"
+    ],
+    "top": [
+      "sso",
+      "service_incidents",
+      "billing",
+      "plan_changes",
+      "account_security"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "custom-11",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "support_priority"
+    ],
+    "top": [
+      "support_priority",
+      "imported_upload_note",
+      "api_limits",
+      "account_security",
+      "version_history"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "custom-12",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "upload_limits"
+    ],
+    "top": [
+      "upload_limits",
+      "storage_quota",
+      "version_history",
+      "deleted_retention",
+      "api_limits"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "custom-13",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "upload_limits"
+    ],
+    "top": [
+      "upload_limits",
+      "version_history",
+      "imported_memory_note",
+      "deleted_retention",
+      "storage_quota"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  }
+]

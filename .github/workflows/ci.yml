@@ -1,0 +1,21 @@
+# Обычные проверки: без LLM и без секретов, работают в любом клоне.
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate supplied data
+        run: python3 tools/validate_data.py
+      - name: Create .env with random test tokens
+        run: make env
+      - name: Unit + integration tests on the LLM simulator
+        run: make test
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail 200

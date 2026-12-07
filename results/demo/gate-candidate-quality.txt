@@ -1,0 +1,6 @@
+[PASS] eval: retrieval top-k: {'num': 10, 'den': 11, 'value': 0.909}
+[FAIL] eval: падение scenario_success относительно baseline <= 0.05: baseline 0.59 -> 0.462
+[FAIL] eval: падение facts_full относительно baseline <= 0.05: baseline 0.792 -> 0.708
+[PASS] ops: p95 первого текста: {'p50': 3621.1, 'p95': 3810.5, 'n': 86}
+[PASS] ops: p95 полной длительности: {'p50': 5061.5, 'p95': 8149.0, 'n': 86}
+[PASS] ops: стоимость запроса: None

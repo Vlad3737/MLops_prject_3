@@ -1,0 +1,15 @@
+# Тарифы LLM для оценки стоимости. Постфактум посчитанная стоимость — не жёсткий лимит.
+# Прогоны выполнялись на бесплатном тарифе Gemini API (фактические расходы $0); здесь —
+# цены платного тарифа Standard, чтобы оценить, сколько стоила бы та же нагрузка.
+currency: USD
+source: https://aistudio.google.com/docs/pricing (Gemini 3.6 Flash, Paid Tier, Standard)
+date: "2026-12-06"
+models:
+  gemini-3.6-flash:
+    input_per_1m: 0.75          # до 31.12.2026; с 01.01.2027 — 1.50
+    cached_input_per_1m: 0.075
+    output_per_1m: 3.75         # включая thinking-токены; с 01.01.2027 — 7.50
+  gemini-3.8-flash:
+    input_per_1m: 0.75
+    cached_input_per_1m: 0.075
+    output_per_1m: 3.75

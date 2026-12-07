@@ -1,0 +1,108 @@
+{
+  "config": {
+    "config": "baseline@e9badff713",
+    "prompt_version": "agent-v2",
+    "model": "qwen2.5:7b-instruct",
+    "retrieval_mode": "dense",
+    "index_version": "kb-v1-mmlm12-c500",
+    "tools_version": "tools-0d3af0c1e6",
+    "corpus_version": "corpus-8b9de644fc",
+    "code_version": "dev"
+  },
+  "mix": [
+    [
+      "alice",
+      "Можно загрузить файл 900 МиБ на Team?"
+    ],
+    [
+      "alice",
+      "Какой у моей организации сейчас тариф?"
+    ],
+    [
+      "boris",
+      "Работает ли сейчас вход в нашей организации?"
+    ],
+    [
+      "alice",
+      "Сколько версий файла хранится на Team?"
+    ],
+    [
+      "boris",
+      "На какой срок можно открыть публичную ссылку на Business?"
+    ],
+    [
+      "alice",
+      "Проверь статус моего обращения T100."
+    ]
+  ],
+  "warmup_per_level": 3,
+  "per_level": 30,
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 30,
+      "success": 30,
+      "errors": 0,
+      "error_kinds": {},
+      "success_rate": 1.0,
+      "ttft_ms": {
+        "p50": 1544.6,
+        "p95": 2224.3
+      },
+      "total_ms": {
+        "p50": 2601.7,
+        "p95": 3051.7
+      },
+      "throughput_rps": 0.431,
+      "wall_s": 69.7,
+      "llm_calls_mean": 1.83,
+      "cost_usd_total": 0,
+      "warmup_requests": 3,
+      "note": "p95 по 30 запросам — фактически 2-й по величине результат; доверительный интервал широкий"
+    },
+    {
+      "concurrency": 4,
+      "requests": 30,
+      "success": 30,
+      "errors": 0,
+      "error_kinds": {},
+      "success_rate": 1.0,
+      "ttft_ms": {
+        "p50": 9485.8,
+        "p95": 11261.3
+      },
+      "total_ms": {
+        "p50": 10218.4,
+        "p95": 12696.1
+      },
+      "throughput_rps": 0.39,
+      "wall_s": 76.8,
+      "llm_calls_mean": 1.83,
+      "cost_usd_total": 0,
+      "warmup_requests": 3,
+      "note": "p95 по 30 запросам — фактически 2-й по величине результат; доверительный интервал широкий"
+    },
+    {
+      "concurrency": 8,
+      "requests": 30,
+      "success": 30,
+      "errors": 0,
+      "error_kinds": {},
+      "success_rate": 1.0,
+      "ttft_ms": {
+        "p50": 20447.3,
+        "p95": 24726.7
+      },
+      "total_ms": {
+        "p50": 21571.2,
+        "p95": 26224.8
+      },
+      "throughput_rps": 0.375,
+      "wall_s": 79.9,
+      "llm_calls_mean": 1.83,
+      "cost_usd_total": 0,
+      "warmup_requests": 3,
+      "note": "p95 по 30 запросам — фактически 2-й по величине результат; доверительный интервал широкий"
+    }
+  ]
+}

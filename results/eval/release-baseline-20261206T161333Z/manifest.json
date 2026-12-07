@@ -1,0 +1,29 @@
+{
+  "config": "baseline",
+  "manifest": {
+    "config": "baseline@e9badff713",
+    "prompt_version": "agent-v2",
+    "model": "qwen2.5:7b-instruct",
+    "retrieval_mode": "dense",
+    "index_version": "kb-v1-mmlm12-c500",
+    "tools_version": "tools-0d3af0c1e6",
+    "corpus_version": "corpus-8b9de644fc",
+    "code_version": "dev"
+  },
+  "git_commit": "2161d0d",
+  "runs": 1,
+  "cases_files": [
+    "data/cases_release.jsonl"
+  ],
+  "cases_hash": "a3524b6ef389",
+  "k": 5,
+  "started_at": "20261206T161333Z",
+  "judge": {
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "judge-v1"
+  },
+  "rejudged": {
+    "judge": "judge-v1 prompt, normalize_verdict v1.1",
+    "agent_rerun": false
+  }
+}

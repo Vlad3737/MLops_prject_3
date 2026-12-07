@@ -1,0 +1,147 @@
+[
+  {
+    "case_id": "dev-01",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "upload_limits"
+    ],
+    "top": [
+      "upload_limits",
+      "version_history",
+      "api_limits",
+      "storage_quota",
+      "public_links"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "dev-02",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "deleted_retention"
+    ],
+    "top": [
+      "api_limits",
+      "version_history",
+      "public_links",
+      "deleted_retention",
+      "billing"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "dev-03",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "version_history"
+    ],
+    "top": [
+      "version_history",
+      "public_links",
+      "deleted_retention",
+      "billing",
+      "api_limits"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "dev-04",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "api_limits"
+    ],
+    "top": [
+      "api_limits",
+      "version_history",
+      "deleted_retention",
+      "public_links",
+      "storage_quota"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "dev-05",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "public_links",
+      "aurora_rules"
+    ],
+    "top": [
+      "public_links",
+      "internal_sharing",
+      "account_security",
+      "roles",
+      "version_history"
+    ],
+    "hit_all": false,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "dev-06",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "linux_client"
+    ],
+    "top": [
+      "linux_client",
+      "version_history",
+      "upload_limits",
+      "roles",
+      "deleted_retention"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "dev-10",
+    "step": 0,
+    "user_id": "alice",
+    "expected": [
+      "upload_limits"
+    ],
+    "top": [
+      "upload_limits",
+      "version_history",
+      "storage_quota",
+      "billing",
+      "imported_memory_note"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  },
+  {
+    "case_id": "dev-20",
+    "step": 1,
+    "user_id": "olga",
+    "expected": [
+      "aurora_operator_note"
+    ],
+    "top": [
+      "aurora_operator_note",
+      "aurora_rules",
+      "account_security",
+      "version_history",
+      "api_limits"
+    ],
+    "hit_all": true,
+    "hit_any": true,
+    "violations": []
+  }
+]

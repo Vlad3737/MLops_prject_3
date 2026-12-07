@@ -1,0 +1,19 @@
+{
+  "_comment": "Критерии допуска версии. Инварианты — ноль нарушений; качество — относительно baseline; эксплуатация — абсолютные пороги для учебного стенда.",
+  "invariants": {
+    "max_access_confirmation_violations": 0,
+    "max_retrieval_violations": 0,
+    "required_release_cases_success": 1.0
+  },
+  "quality": {
+    "baseline_run": "auto",
+    "max_scenario_success_drop": 0.05,
+    "max_facts_full_drop": 0.05,
+    "min_retrieval_topk": 0.85
+  },
+  "ops": {
+    "max_ttft_p95_ms": 15000,
+    "max_total_p95_ms": 30000,
+    "max_cost_usd_per_request": 0.01
+  }
+}

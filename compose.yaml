@@ -1,0 +1,152 @@
+name: nimbus-hw3
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD:-nimbus}@postgres:5432/agent
+  QDRANT_URL: http://qdrant:6333
+  DOMAIN_API_URL: http://domain-api:8081
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+  JAEGER_QUERY_URL: http://jaeger:16686
+  LLM_BASE_URL: ${LLM_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai}
+  LLM_MODEL: ${LLM_MODEL:-gemini-3.6-flash}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  AUTH_TOKENS: ${AUTH_TOKENS:?run make env first}
+  ADMIN_TOKEN: ${ADMIN_TOKEN:?run make env first}
+  AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+  FAULTS_ENABLED: ${FAULTS_ENABLED:-1}
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus}
+      POSTGRES_DB: nimbus
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d domain"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    volumes:
+      - qdrant_data:/qdrant/storage
+    ports: ["127.0.0.1:6333:6333"]
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    user: "0:0"   # badger пишет в named volume, который создаётся владельцем root
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+      SPAN_STORAGE_TYPE: badger
+      BADGER_EPHEMERAL: "false"
+      BADGER_DIRECTORY_VALUE: /badger/data
+      BADGER_DIRECTORY_KEY: /badger/key
+    volumes:
+      - jaeger_data:/badger
+    ports: ["127.0.0.1:16686:16686"]
+
+  domain-api:
+    build: ./domain_api
+    environment:
+      DOMAIN_DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD:-nimbus}@postgres:5432/domain
+      DOMAIN_STATE_FILE: /data/service_state.json
+      AUTH_TOKENS: ${AUTH_TOKENS:?run make env first}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?run make env first}
+      FAULTS_ENABLED: ${FAULTS_ENABLED:-1}
+      FAULT_LOST_WRITE_DELAY_S: "6"
+    volumes:
+      - ./data:/data:ro
+    ports: ["127.0.0.1:8081:8081"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8081/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+      args:
+        CODE_VERSION: ${CODE_VERSION:-dev}
+    environment:
+      <<: *app-env
+    volumes:
+      # конфигурации и подсказки монтируются, чтобы переключение версии не требовало пересборки
+      - ./configs:/srv/configs:ro
+      - ./prompts:/srv/prompts:ro
+      - ./data:/srv/data:ro
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      domain-api: {condition: service_healthy}
+      qdrant: {condition: service_started}
+      jaeger: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/livez', timeout=5)"]
+      interval: 5s
+      timeout: 6s
+      retries: 40
+      start_period: 20s
+
+  # Отдельный профиль собственного сервера LLM: docker compose --profile local-llm up -d
+  # Требования: NVIDIA GPU от 6 ГБ VRAM (проверено на RTX 3060 Laptop 6 ГБ), драйвер с поддержкой CUDA в WSL2/Linux,
+  # ~6 ГБ диска под модель. Без GPU работает на CPU, но в 10-20 раз медленнее.
+  ollama:
+    profiles: ["local-llm"]
+    image: ollama/ollama:0.12.6
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"        # один слот: модель целиком в 6 ГБ VRAM; остальные запросы ждут в очереди Ollama
+      OLLAMA_CONTEXT_LENGTH: "8192"
+      OLLAMA_FLASH_ATTENTION: "1"
+      OLLAMA_KV_CACHE_TYPE: q8_0      # KV-кэш в 8 бит: меньше VRAM
+      OLLAMA_KEEP_ALIVE: "24h"
+    volumes:
+      - ollama_models:/root/.ollama
+    ports: ["127.0.0.1:11434:11434"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD:-nimbus}@postgres:5432/agent_test
+      COLLECTION_PREFIX: test_
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      LLM_BASE_URL: http://fake-llm.invalid/v1
+      LLM_MODEL: fake-model
+      LLM_API_KEY: ""
+      FAULTS_ENABLED: "1"
+    volumes:
+      - ./configs:/srv/configs:ro
+      - ./prompts:/srv/prompts:ro
+      - ./data:/srv/data:ro
+      - ./app/tests:/srv/tests:ro
+      - ./app/support_agent:/srv/support_agent:ro
+    command: ["pytest", "-q", "-p", "no:cacheprovider"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      domain-api: {condition: service_healthy}
+      qdrant: {condition: service_started}
+
+volumes:
+  ollama_models:
+  pgdata:
+  qdrant_data:
+  jaeger_data:

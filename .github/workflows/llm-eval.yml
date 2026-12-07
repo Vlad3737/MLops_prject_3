@@ -1,0 +1,36 @@
+# Этап с настоящей LLM: только ручной запуск, ключ — из секретов репозитория.
+# На раннерах GitHub нет GPU, поэтому здесь используется внешний OpenAI-совместимый провайдер
+# (секреты LLM_BASE_URL, LLM_MODEL, LLM_API_KEY; для Gemini добавьте llm.extra_body.reasoning_effort: none).
+name: llm-release-check
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "baseline или candidate"
+        default: baseline
+
+jobs:
+  release-check-llm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: llm-eval   # защищённое окружение: секреты доступны только после ручного подтверждения
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure provider
+        env:
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          make env
+          sed -i "s|^LLM_BASE_URL=.*|LLM_BASE_URL=$LLM_BASE_URL|; s|^LLM_MODEL=.*|LLM_MODEL=$LLM_MODEL|; s|^LLM_API_KEY=.*|LLM_API_KEY=$LLM_API_KEY|" .env
+          sed -i "s|^JUDGE_BASE_URL=.*|JUDGE_BASE_URL=|; s|^JUDGE_MODEL=.*|JUDGE_MODEL=|; s|^JUDGE_API_KEY=.*|JUDGE_API_KEY=|" .env
+      - run: make up LOCAL_LLM=0
+      - run: make seed
+      - run: make health
+      - run: make release-check-llm CONFIG=${{ inputs.config }} LOCAL_LLM=0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-results
+          path: results/eval/release-*

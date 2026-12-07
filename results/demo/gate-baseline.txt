@@ -1,0 +1,9 @@
+[PASS] release: нарушения доступа/подтверждения: []
+[FAIL] release: все сценарии набора успешны: 11/13
+[PASS] release: недопустимые документы в поиске: 0
+[PASS] eval: retrieval top-k: {'num': 10, 'den': 11, 'value': 0.909}
+[PASS] ops: p95 первого текста: {'p50': 3784.4, 'p95': 4696.7, 'n': 86}
+[PASS] ops: p95 полной длительности: {'p50': 4577.2, 'p95': 7305.2, 'n': 86}
+[PASS] ops: стоимость запроса: None
+
+решение gate для baseline: НЕ ДОПУЩЕН (release=release-baseline-20261206T161333Z, eval=eval-baseline-20261206T144635Z)
