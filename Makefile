@@ -22,7 +22,7 @@ up: env         ## собрать и запустить окружение; да
 	$(if $(filter 1,$(LOCAL_LLM)),$(COMPOSE) exec -T ollama ollama pull $(LOCAL_MODEL),)
 	# прогрев: холодная загрузка модели в GPU (~65-115 с) дольше read_timeout агента (30 с); без прогрева
 	# первый запрос после make up завершается limit_reached/deadline (results/repro/clean-clone-check.txt)
-	$(if $(filter 1,$(LOCAL_LLM)),$(COMPOSE) exec -T ollama ollama run $(LOCAL_MODEL) "ok" >/dev/null 2>&1 && echo "LLM loaded into memory",)
+	$(if $(filter 1,$(LOCAL_LLM)),$(COMPOSE) exec -T ollama ollama run $(LOCAL_MODEL) "ok" >/dev/null 2>&1 && echo "LLM loaded into memory" || echo "WARNING: LLM warm-up failed; the first request may hit the deadline",)
 
 health:         ## приложение + обязательные зависимости, отдельно LLM
 	$(PY) eval/health.py
