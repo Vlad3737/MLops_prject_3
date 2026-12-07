@@ -74,7 +74,7 @@ make test         # 77 тестов: юнит + интеграционные н�
 | `make demo-update` | эксперимент с обновлением документа на копии корпуса в отдельной коллекции |
 | `make persistence-before` → `make down && make up && make seed` → `make persistence-after` | проверка, что диалог, память и новое обращение переживают перезапуск и повторный seed |
 | `make ops-mix CONFIG=baseline` | доли ошибок, отмен, повторов и завершений по лимиту на управляемой смеси сбоев с настоящей моделью (`results/ops/`) |
-| `make eval CONFIG=baseline-t07` / `candidate-t07` | те же версии с temperature 0.7 и без seed — замер разброса между повторами |
+| `make eval CONFIG=baseline-t07 RUNS=3` / `CONFIG=candidate-t07 RUNS=3` | те же версии с temperature 0.7 и без seed — замер разброса между повторами; анализ `python eval/variance.py A B` |
 | `python eval/compare.py A B` | сравнение двух прогонов по повторам и категориям |
 | `python eval/rejudge.py DIR` | повторная оценка сохранённых ответов судьёй (агент не перезапускается) |
 | `make down` | остановить сервисы (включая Ollama), данные сохраняются |

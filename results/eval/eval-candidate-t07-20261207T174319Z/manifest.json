@@ -1,0 +1,26 @@
+{
+  "config": "candidate-t07",
+  "manifest": {
+    "config": "candidate-t07@e1d4011b32",
+    "prompt_version": "agent-v2",
+    "model": "qwen2.5:7b-instruct",
+    "retrieval_mode": "dense",
+    "index_version": "kb-v1-mmlm12-c500",
+    "tools_version": "tools-0d3af0c1e6",
+    "corpus_version": "corpus-8b9de644fc",
+    "code_version": "83aa939"
+  },
+  "git_commit": "83aa939",
+  "runs": 3,
+  "cases_files": [
+    "data/cases_eval.jsonl",
+    "data/cases_custom.jsonl"
+  ],
+  "cases_hash": "e77d0f17841e",
+  "k": 5,
+  "started_at": "20261207T174319Z",
+  "judge": {
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "judge-v1"
+  }
+}

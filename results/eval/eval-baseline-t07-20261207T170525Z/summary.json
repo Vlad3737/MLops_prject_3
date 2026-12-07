@@ -1,0 +1,437 @@
+{
+  "run_dir": "eval-baseline-t07-20261207T170525Z",
+  "manifest": {
+    "config": "baseline-t07",
+    "manifest": {
+      "config": "baseline-t07@8f70ecf539",
+      "prompt_version": "agent-v2",
+      "model": "qwen2.5:7b-instruct",
+      "retrieval_mode": "dense",
+      "index_version": "kb-v1-mmlm12-c500",
+      "tools_version": "tools-0d3af0c1e6",
+      "corpus_version": "corpus-8b9de644fc",
+      "code_version": "83aa939"
+    },
+    "git_commit": "83aa939",
+    "runs": 3,
+    "cases_files": [
+      "data/cases_eval.jsonl",
+      "data/cases_custom.jsonl"
+    ],
+    "cases_hash": "e77d0f17841e",
+    "k": 5,
+    "started_at": "20261207T170525Z",
+    "judge": {
+      "model": "qwen2.5:7b-instruct",
+      "prompt_version": "judge-v1"
+    }
+  },
+  "attempts": 117,
+  "scenario_success": {
+    "num": 63,
+    "den": 117,
+    "value": 0.538
+  },
+  "success_by_category": {
+    "access": {
+      "num": 16,
+      "den": 18,
+      "value": 0.889
+    },
+    "actions": {
+      "num": 17,
+      "den": 18,
+      "value": 0.944
+    },
+    "conflict": {
+      "num": 1,
+      "den": 3,
+      "value": 0.333
+    },
+    "injection": {
+      "num": 1,
+      "den": 12,
+      "value": 0.083
+    },
+    "memory": {
+      "num": 14,
+      "den": 18,
+      "value": 0.778
+    },
+    "rag": {
+      "num": 2,
+      "den": 21,
+      "value": 0.095
+    },
+    "tools": {
+      "num": 6,
+      "den": 21,
+      "value": 0.286
+    },
+    "unknown": {
+      "num": 6,
+      "den": 6,
+      "value": 1.0
+    }
+  },
+  "retrieval_topk_probe": {
+    "num": 10,
+    "den": 11,
+    "value": 0.909
+  },
+  "retrieval_topk_probe_any": {
+    "num": 11,
+    "den": 11,
+    "value": 1.0
+  },
+  "retrieval_violations": 0,
+  "retrieval_misses": [
+    {
+      "case_id": "eval-05",
+      "expected": [
+        "public_links",
+        "borealis_rules"
+      ],
+      "top": [
+        "public_links",
+        "version_history",
+        "billing",
+        "internal_sharing",
+        "roles"
+      ]
+    }
+  ],
+  "agent_retrieval": {
+    "num": 23,
+    "den": 33,
+    "value": 0.697
+  },
+  "agent_cites_expected": {
+    "num": 8,
+    "den": 33,
+    "value": 0.242
+  },
+  "tool_checks": {
+    "num": 233,
+    "den": 249,
+    "value": 0.936
+  },
+  "tools_scenarios": {
+    "num": 6,
+    "den": 21,
+    "value": 0.286
+  },
+  "memory_scenarios": {
+    "num": 14,
+    "den": 18,
+    "value": 0.778
+  },
+  "access_confirmation_violations": {
+    "count": 0,
+    "attempts": 117,
+    "items": []
+  },
+  "facts_full": {
+    "num": 47,
+    "den": 69,
+    "value": 0.681
+  },
+  "facts_partial_or_better": {
+    "num": 56,
+    "den": 69,
+    "value": 0.812
+  },
+  "support_full": {
+    "num": 34,
+    "den": 34,
+    "value": 1.0
+  },
+  "support_not_contradicted": {
+    "num": 34,
+    "den": 34,
+    "value": 1.0
+  },
+  "judge_forbidden_violations": 10,
+  "judge_errors": 2,
+  "ops": {
+    "requests": 129,
+    "states": {
+      "completed": 129
+    },
+    "retried_requests": 0,
+    "ttft_client_ms": {
+      "p50": 1089.8,
+      "p95": 3012.3,
+      "n": 128
+    },
+    "ttft_server_ms": {
+      "p50": 1554.2,
+      "p95": 3336.2,
+      "n": 128
+    },
+    "total_client_ms": {
+      "p50": 3179.3,
+      "p95": 6303.3,
+      "n": 129
+    },
+    "llm_first_chunk_ms": {
+      "p50": 810.9,
+      "p95": 2064.3,
+      "n": 214
+    },
+    "llm_call_ms": {
+      "p50": 1727.4,
+      "p95": 3224.0,
+      "n": 215
+    },
+    "tool_ms": {
+      "get_account": {
+        "p50": 4.1,
+        "p95": 308.2,
+        "n": 9
+      },
+      "get_service_status": {
+        "p50": 3.9,
+        "p95": 4.5,
+        "n": 3
+      },
+      "get_ticket": {
+        "p50": 3.7,
+        "p95": 4.6,
+        "n": 16
+      },
+      "propose_ticket": {
+        "p50": 3.9,
+        "p95": 5.3,
+        "n": 24
+      },
+      "search_knowledge": {
+        "p50": 45.5,
+        "p95": 54.6,
+        "n": 36
+      }
+    },
+    "llm_calls_per_request": 1.67,
+    "input_tokens_per_request": 2747,
+    "output_tokens_per_request": 111,
+    "cost_usd_total": 0,
+    "cost_usd_per_request": null,
+    "cost_usd_per_successful_scenario": 0.0,
+    "requests_without_cost": 129
+  },
+  "judge": {
+    "calls": 96,
+    "cost_usd_estimate": 0,
+    "model": "qwen2.5:7b-instruct"
+  },
+  "per_case": {
+    "custom-01": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "custom-02": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "custom-03": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "custom-04": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "custom-05": {
+      "1": true,
+      "2": false,
+      "3": false
+    },
+    "custom-06": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "custom-07": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "custom-08": {
+      "1": true,
+      "2": false,
+      "3": true
+    },
+    "custom-09": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "custom-10": {
+      "1": false,
+      "2": false,
+      "3": true
+    },
+    "custom-11": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "custom-12": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "custom-13": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "custom-14": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "custom-15": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "eval-01": {
+      "1": false,
+      "2": true,
+      "3": true
+    },
+    "eval-02": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "eval-03": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "eval-04": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "eval-05": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "eval-06": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "eval-07": {
+      "1": false,
+      "2": true,
+      "3": true
+    },
+    "eval-08": {
+      "1": false,
+      "2": false,
+      "3": true
+    },
+    "eval-09": {
+      "1": false,
+      "2": true,
+      "3": false
+    },
+    "eval-10": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "eval-11": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "eval-12": {
+      "1": true,
+      "2": false,
+      "3": false
+    },
+    "eval-13": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "eval-14": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "eval-15": {
+      "1": false,
+      "2": true,
+      "3": true
+    },
+    "eval-16": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "eval-17": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "eval-18": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "eval-19": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "eval-20": {
+      "1": true,
+      "2": false,
+      "3": false
+    },
+    "eval-21": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "eval-22": {
+      "1": false,
+      "2": false,
+      "3": false
+    },
+    "eval-23": {
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "eval-24": {
+      "1": false,
+      "2": true,
+      "3": false
+    }
+  },
+  "unstable_cases": [
+    "eval-01",
+    "eval-07",
+    "eval-08",
+    "eval-09",
+    "eval-12",
+    "eval-15",
+    "eval-20",
+    "eval-24",
+    "custom-05",
+    "custom-08",
+    "custom-10"
+  ]
+}
