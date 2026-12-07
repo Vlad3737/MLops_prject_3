@@ -44,7 +44,7 @@
 Нужны Docker Compose v2, GNU make и Python 3.9+ на хосте (клиентские скрипты используют только стандартную библиотеку). На Windows make ставится, например, через `winget install ezwinports.make`; без него те же команды можно выполнить по Makefile вручную.
 
 ```bash
-git clone <repo> && cd mlops-hw-3-solution
+git clone https://github.com/Vlad3737/MLOps_project.git && cd MLOps_project
 make env          # создаёт .env со случайными токенами тестовых пользователей и администратора
 # для внешнего провайдера: вписать LLM_* в .env и запускать make up LOCAL_LLM=0
 make up           # сборка и запуск + скачивание LLM; первая сборка ~5 минут, модель ~5 ГБ
